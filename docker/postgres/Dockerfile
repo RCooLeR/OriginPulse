@@ -34,7 +34,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends --only-upgrade \
         zlib1g libgssapi-krb5-2 libk5crypto3 libkrb5-3 libkrb5support0 \
         libssl3t64 openssl openssl-provider-legacy libzstd1 zstd \
-        libc-bin libc-l10n libc6 locales \
+        libc-bin libc-l10n libc6 locales login.defs \
     && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' zlib1g)" ge '1:1.3.dfsg+really1.3.1-1+deb13u1' \
     && for package in libgssapi-krb5-2 libk5crypto3 libkrb5-3 libkrb5support0; do \
         dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$package")" ge '1.21.3-5+deb13u2' || exit 1; \
@@ -48,5 +48,6 @@ RUN apt-get update \
     && for package in libc-bin libc-l10n libc6 locales; do \
         dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$package")" ge '2.41-12+deb13u6' || exit 1; \
     done \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' login.defs)" ge '1:4.17.5-0+deb13u1' \
     && rm -f /etc/ssl/certs/ssl-cert-snakeoil.pem /etc/ssl/private/ssl-cert-snakeoil.key \
     && rm -rf /var/lib/apt/lists/*
